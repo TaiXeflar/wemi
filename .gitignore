@@ -25,4 +25,4 @@ hack_scripts
 **/*install
 
 # Log files
-**/*.log 
+**/*.log

@@ -50,10 +50,10 @@ class WindowsNT:
         self.progress: ProgressDisplay = ProgressDisplay()
         self._reports: list[str] = []
         raw_target_sdks = getattr(config, "ENABLE_SDKS", [])
-    
+
         target_sdks: list[str] = []
 
-        if modules_only: 
+        if modules_only:
             target_sdks.append('modules')
 
         if not modules_only:
@@ -126,7 +126,7 @@ class WindowsNT:
     def sdk_scan_single_thread(self, *SDKs:str, progress_display:ProgressDisplay):
 
         registry_lower = {k.lower(): v for k, v in self._SDK_REGISTRY.items()}
-        
+
         for sdk_name in SDKs:
 
             sdk_class = registry_lower.get(sdk_name.lower())
@@ -186,7 +186,7 @@ class WindowsNT:
                 self.info[sdk_name] = future.result()
 
     def check_max_njobs(self, cpu:int): #noqa
-        cpu_max = os.cpu_count()    
+        cpu_max = os.cpu_count()
         if (
             not isinstance(cpu, int)
             or cpu < -1
@@ -206,5 +206,3 @@ class WindowsNT:
 
 
         return _j
-
-    

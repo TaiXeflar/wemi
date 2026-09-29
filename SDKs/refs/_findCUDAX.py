@@ -10,7 +10,7 @@ from utils.compare_functions import VersionNum
 # Individual NVIDIA Library installation via installer/cmake install
 
 class NVIDIA_CUDAX_EXTENSION:
-    
+
     @staticmethod
     def cudaX_cuda_deps(dll_path: Path, /) -> str | None:
         """
@@ -304,5 +304,3 @@ class NVIDIA_CUDAX_EXTENSION:
 
         except Exception:
             pass
-
-
