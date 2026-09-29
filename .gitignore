@@ -23,3 +23,6 @@ hack_scripts
 
 # Testing install dir
 **/*install
+
+# Log files
+**/*.log 
