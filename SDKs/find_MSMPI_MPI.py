@@ -10,14 +10,14 @@ import subprocess
 from pathlib import Path
 
 from .refs import FindSDK
-from utils import regedit, message
-
+from utils import regedit
+from tasks import ProgressDisplay
 
 class FindMSMPI(FindSDK):
     _name_desc = "Microsoft MPI"
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
         self.es: Path
 

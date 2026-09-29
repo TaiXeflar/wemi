@@ -81,6 +81,14 @@ def args_update():
         dest="NO_ANSI_COLOR",
         help="Disable ANSI escape coded colot string output",
     )
+    options_general.add_argument(
+        '-j',
+        '--max-jobs',
+        type=int,
+        default=1,
+        dest='MAX_JOBS',
+        help='Specify WEMI max working',
+    )
     options_config.add_argument(
         '--hash',
         '-hash',

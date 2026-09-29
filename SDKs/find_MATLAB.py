@@ -8,15 +8,15 @@ from typing import Literal
 
 
 from .refs import FindSDK
-from utils import regedit, message
-from tasks import ModulesObject
+from utils import regedit
+from tasks import ModulesObject, ProgressDisplay
 
 
 class FindMATLAB(FindSDK):
     _name_desc = "MATLAB"
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     def __WINDOWS__(self):
         super().__WINDOWS__()

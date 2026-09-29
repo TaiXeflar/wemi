@@ -11,18 +11,15 @@ from .refs import FindSDK
 from .refs._findCUDAX import NVIDIA_CUDAX_EXTENSION
 from .refs._findVS20XX import cpu_host_arch
 from tasks import ModulesObject
-from utils import message
-from tasks.progress import ProgressDisplay, ProgressTask
-
+from tasks.progress import ProgressDisplay
 from typing import Callable
 
 
 class FindCUDAX(FindSDK, NVIDIA_CUDAX_EXTENSION):
     _name_desc = "NVIDIA CUDA-X Library"
 
-    def __init__(self):
-        super().__init__()
-
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     def __WINDOWS__(self):
 
@@ -101,7 +98,7 @@ class FindCUDAX(FindSDK, NVIDIA_CUDAX_EXTENSION):
 
             cuda_deps_ver = self.cudaX_cuda_deps(
                 cudnn_engines_precompiled64_X_DLL
-            ).split(".")[0]
+            )
             if cuda_deps_ver is None:
                 continue
 
@@ -271,7 +268,7 @@ class FindCUDAX(FindSDK, NVIDIA_CUDAX_EXTENSION):
             )
 
             self.report(
-                f"\tNVIDIA cuTENSOR {cusparselt_ver:<7}(cu{cuda_deps_ver})    {cusparselt_dir.resolve().as_posix()}"
+                f"\tNVIDIA cuSPARSELt {cusparselt_ver:<7}(cu{cuda_deps_ver})    {cusparselt_dir.resolve().as_posix()}"
             )
 
     def add_nvidia_cutlass(self):

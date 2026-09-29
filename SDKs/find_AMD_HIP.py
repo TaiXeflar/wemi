@@ -11,8 +11,8 @@ import os
 
 from .refs import FindSDK
 from .refs._findROCm import RocXParserMixin, rocX_config_version_cmake_phonebook
-from tasks import ModulesObject
-from utils import message, config
+from tasks import ModulesObject, ProgressDisplay
+from utils import config
 
 
 class FindHIPSDK(RocXParserMixin, FindSDK):
@@ -24,8 +24,8 @@ class FindHIPSDK(RocXParserMixin, FindSDK):
     def SDK_NAME(self) -> str:
         return "ROCm/HIP-SDK"
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     # --- 主流程 ---
     def __WINDOWS__(self):

@@ -9,8 +9,8 @@ from textwrap import dedent
 from .refs import FindSDK
 from .refs._findIntel import intel_guess_dir, intel_target_arch, intel_compiler_version_grepper
 
-from tasks import ModulesObject
-from utils import subdirs, message
+from tasks import ModulesObject, ProgressDisplay
+from utils import subdirs
 
 
 INTEL_ONEAPI_ROOT = intel_guess_dir()
@@ -23,21 +23,39 @@ class FindOneAPI(FindSDK):
     is_llvm_infra = True
     is_hetero_tgt = False
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     def __WINDOWS__(self):
+
+        intel_oneapi_compoments = {
+            'compiler': self.add_intel_compiler,
+            'mkl':      self.add_intel_mkl,
+            'tbb':      self.add_intel_tbb,
+            'tcm':      self.add_intel_tcm,
+            'dnnl':     self.add_intel_dnnl,
+            'mpi':      self.add_intel_mpi,
+            'gdb':      self.add_intel_gdb,
+        }
+
+        n_tasks = len(intel_oneapi_compoments) + 1
+
+        task = self.progress.add('Intel oneAPI', total=n_tasks)
+
+        task.update(stage='intel oneapi')
 
         if INTEL_ONEAPI_ROOT is None:
 
             # prevent if intel oneapi installer not write regedit
             # fallback to find setvars.bat
-            _setvars: Path = self.everything('setvars.bat')[0]
+            _setvars = self.everything('setvars.bat')
 
-            if not _setvars or not _setvars.is_file():
+            if not _setvars:
+                task.update(completed=1, stage='intel oneapi')
+                task.close()
                 return
             else:
-                self.ONEAPI_ROOT = _setvars.parent
+                self.ONEAPI_ROOT = _setvars[0].parent
         else:
             self.ONEAPI_ROOT = INTEL_ONEAPI_ROOT
 
@@ -55,13 +73,20 @@ class FindOneAPI(FindSDK):
             )
         )
 
-        self.add_intel_compiler(self.ONEAPI_ROOT / "compiler")
-        self.add_intel_mkl(self.ONEAPI_ROOT / "mkl")
-        self.add_intel_tbb(self.ONEAPI_ROOT / "tbb")
-        self.add_intel_tcm(self.ONEAPI_ROOT / "tcm")
-        self.add_intel_dnnl(self.ONEAPI_ROOT / "dnnl")
-        self.add_intel_mpi(self.ONEAPI_ROOT / "mpi")
-        self.add_intel_gdb(self.ONEAPI_ROOT / "debugger")
+        for compoments, fn in intel_oneapi_compoments.items():
+            task.advance(1, stage=f'intel/{compoments}')
+            fn(self.ONEAPI_ROOT / compoments)
+
+        task.update(completed=n_tasks)
+        task.close()
+
+        # self.add_intel_compiler(self.ONEAPI_ROOT / "compiler")
+        # self.add_intel_mkl(self.ONEAPI_ROOT / "mkl")
+        # self.add_intel_tbb(self.ONEAPI_ROOT / "tbb")
+        # self.add_intel_tcm(self.ONEAPI_ROOT / "tcm")
+        # self.add_intel_dnnl(self.ONEAPI_ROOT / "dnnl")
+        # self.add_intel_mpi(self.ONEAPI_ROOT / "mpi")
+        # self.add_intel_gdb(self.ONEAPI_ROOT / "debugger")
 
     def add_intel_tbb(self, pth: Path) -> list[ModulesObject]:
 

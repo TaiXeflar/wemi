@@ -7,14 +7,14 @@ import os
 from pathlib import Path
 
 from .refs import FindSDK
-from utils import message
+from tasks import ProgressDisplay
 
 
 class FindMSMPISDK(FindSDK):
     _name_desc = "Microsoft MPI SDK"
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     def __WINDOWS__(self):
         mpi_header_all = [

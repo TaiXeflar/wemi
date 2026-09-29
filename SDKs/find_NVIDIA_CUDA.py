@@ -15,7 +15,7 @@ from .refs._findCUDA import CUDA_X_TYPEHINT, cuda_components_phonebook
 
 from utils.cmake_analyzer import cmake_variable_finder
 from utils import message, config
-from tasks import ModulesObject
+from tasks import ModulesObject, ProgressDisplay
 
 class FindCUDA(FindSDK):
     _name_desc = "NVIDIA CUDA Toolkit"
@@ -24,8 +24,8 @@ class FindCUDA(FindSDK):
 
     blacklist = ["MATLAB", "Miniconda", "Anaconda", "Ollama", "Libmamba", "Epic Games"]
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
         # Exclude SDKs will contain redistributed nvcc
 
     def __WINDOWS__(self):

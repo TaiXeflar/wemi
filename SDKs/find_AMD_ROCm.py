@@ -10,8 +10,7 @@ from typing import Dict
 
 from .refs import FindSDK
 from .refs._findROCm import RocXParserMixin, rocX_config_version_cmake_phonebook
-from tasks import ModulesObject
-
+from tasks import ModulesObject, ProgressDisplay
 
 class FindTheRock(FindSDK, RocXParserMixin,):
     _name_desc = "ROCm/TheRock"
@@ -22,8 +21,8 @@ class FindTheRock(FindSDK, RocXParserMixin,):
     def SDK_NAME(self) -> str:
         return "ROCm/TheRock"
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     # --- 主流程 ---
     def __WINDOWS__(self):

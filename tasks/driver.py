@@ -45,7 +45,7 @@ def configure():
     try:
         from devices.windows import WindowsNT
 
-        device = WindowsNT(config.MODULES_ONLY)
+        device = WindowsNT(config.MODULES_ONLY, n_jobs=config.MAX_JOBS)
         device.export()
     except Exception as e:
         raise e

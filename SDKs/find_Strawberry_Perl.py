@@ -4,18 +4,17 @@
 # https://opensource.org/licenses/MIT
 
 from pathlib import Path
-from utils import message
 import subprocess
 
 from .refs._find_SDK import FindSDK
-from tasks import ModulesObject
+from tasks import ModulesObject, ProgressDisplay
 
 
 class FindStrawberryPerl(FindSDK):
     _name_desc = "Strawberry Perl"
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     def __WINDOWS__(self):
         try:

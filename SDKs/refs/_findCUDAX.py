@@ -5,65 +5,123 @@
 
 import re
 from pathlib import Path
-
+from utils.compare_functions import VersionNum
 
 # Individual NVIDIA Library installation via installer/cmake install
 
-
 class NVIDIA_CUDAX_EXTENSION:
+    
     @staticmethod
     def cudaX_cuda_deps(dll_path: Path, /) -> str | None:
         """
-        Extrat DLLs from redistributable from NVIDIA CUDA-X Libraries.
-
-        ## Usage
-        ```
-        cudaX_targeted_DLL = Path(r'/path/to/dll')
-        cuda_dep_version = self.cudaX_cuda_deps(cudaX_targeted_DLL)
-        ```
+        Extract CUDA dependency version directly from NVIDIA CUDA-X DLL binaries
+        without relying on dumpbin.
         """
-        if not dll_path.exists() or not dll_path.is_file():
-            return
+        if not dll_path.is_file():
+            return None
 
         try:
-            # 以二進位模式讀取 DLL，依賴現代作業系統與 Python 的記憶體管理
-            with open(dll_path, "rb") as f:
+            with dll_path.open("rb") as f:
                 binary_data = f.read()
 
-            # 優先權 1：抓取 NVRTC (最精準，能給出 Major.Minor，如 130 -> 13.0)
-            match_nvrtc = re.search(
-                rb"nvrtc64_(\d+)_0\.dll", binary_data, re.IGNORECASE
+            def find_numeric_version(
+                prefix: bytes,
+                suffix: bytes,
+            ) -> bytes | None:
+                search_from = 0
+
+                while True:
+                    pos = binary_data.find(prefix, search_from)
+
+                    if pos < 0:
+                        return None
+
+                    version_start = pos + len(prefix)
+                    version_end = version_start
+
+                    # 只接受 ASCII 0-9。
+                    while (
+                        version_end < len(binary_data)
+                        and 48 <= binary_data[version_end] <= 57
+                    ):
+                        version_end += 1
+
+                    # prefix 後面必須至少有一個數字，
+                    # 且數字結束後必須立刻接指定 suffix。
+                    if (
+                        version_end > version_start
+                        and binary_data[
+                            version_end : version_end + len(suffix)
+                        ] == suffix
+                    ):
+                        return binary_data[version_start:version_end]
+
+                    # 這個 prefix 是假命中，繼續找下一個。
+                    search_from = pos + len(prefix)
+
+            # NVRTC:
+            # nvrtc64_130_0.dll -> 13.0
+            nvrtc_raw = find_numeric_version(
+                b"nvrtc64_",
+                b"_0.dll",
             )
-            if match_nvrtc:
-                ver_code = match_nvrtc.group(1).decode("ascii")
-                if len(ver_code) >= 2:
-                    return f"{ver_code[:-1]}.{ver_code[-1]}"
 
-            # 優先權 2：抓取傳統 CUDART (向下相容 cuDNN 7/8 架構)
-            match_cudart = re.search(
-                rb"cudart64_(\d+)\.dll", binary_data, re.IGNORECASE
+            if nvrtc_raw is not None:
+                code = nvrtc_raw.decode("ascii")
+
+                if len(code) >= 2:
+                    version = VersionNum(
+                        (
+                            int(code[:-1]),
+                            int(code[-1]),
+                        )
+                    )
+                    return str(version)
+
+            # CUDART:
+            # cudart64_12.dll  -> 12
+            # cudart64_110.dll -> 11
+            # cudart64_102.dll -> 10.2
+            cudart_raw = find_numeric_version(
+                b"cudart64_",
+                b".dll",
             )
-            if match_cudart:
-                cudart_ver = match_cudart.group(1).decode("ascii")
-                if cudart_ver.startswith("12"):
-                    return "12"
-                if cudart_ver == "110":
-                    return "11"
-                if cudart_ver == "102":
-                    return "10.2"
-                return cudart_ver
 
-            # 優先權 3：抓取 cuBLAS (最終兜底方案)
-            match_cublas = re.search(
-                rb"cublas(?:Lt)?64_(\d+)\.dll", binary_data, re.IGNORECASE
-            )
-            if match_cublas:
-                return match_cublas.group(1).decode("ascii")
+            if cudart_raw is not None:
+                code = cudart_raw.decode("ascii")
 
-        except Exception:
-            pass  # 遇到權限鎖定或讀取異常，安全略過
+                if code.startswith("12"):
+                    return str(VersionNum((12,)))
 
-        return
+                if code == "110":
+                    return str(VersionNum((11,)))
+
+                if code == "102":
+                    return str(VersionNum((10, 2)))
+
+                return str(VersionNum(code))
+
+            # cuBLAS / cuBLASLt:
+            # cublas64_13.dll   -> 13
+            # cublasLt64_12.dll -> 12
+            for prefix in (
+                b"cublas64_",
+                b"cublasLt64_",
+            ):
+                cublas_raw = find_numeric_version(
+                    prefix,
+                    b".dll",
+                )
+
+                if cublas_raw is not None:
+                    return str(
+                        VersionNum(cublas_raw.decode("ascii"))
+                    )
+
+        except OSError:
+            return None
+
+        return None
 
     @staticmethod
     def cudnn_ver_extract(header_path: Path) -> str | None:
@@ -246,3 +304,5 @@ class NVIDIA_CUDAX_EXTENSION:
 
         except Exception:
             pass
+
+

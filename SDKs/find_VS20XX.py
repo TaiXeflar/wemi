@@ -14,17 +14,17 @@ from .refs._findVS20XX import (
     _get_vswhere_install,
     _vc_ver_parser,
 )
-from utils import subdirs, message
+from utils import subdirs
 from utils.compare_functions import VersionNum
-from tasks import ModulesObject
+from tasks import ModulesObject, ProgressDisplay
 
 
 class FindVS20XX(FindSDK):
     _name_desc = "Microsoft Visual Studio"
     is_llvm_infra = True
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     def __WINDOWS__(self):
         cpu_host = cpu_host_arch()

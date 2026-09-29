@@ -76,13 +76,11 @@ class FindSDK(ABC):
     is_llvm_infra = False
     is_hetero_tgt = False
 
-    progress = ProgressDisplay()
-
     @property
     def SDK_NAME(self) -> str:
         return str
 
-    def __init__(self):
+    def __init__(self, progress_display: ProgressDisplay):
         self._reports = []
 
         self.os = os_type()
@@ -91,6 +89,8 @@ class FindSDK(ABC):
         self.stat: dict[str, Any] = {}
 
         self.report(f" -- Checking for {self._name_desc}")
+
+        self.progress = progress_display
 
         super().__init__()
 

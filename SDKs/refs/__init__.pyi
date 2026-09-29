@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Union, Any, overload, TypeAlias
 from typing_extensions import Literal
 from utils.compare_functions import VersionNum
-from tasks import ProgressDisplay, ProgressTask
+from tasks import ProgressDisplay
 from tasks import ModulesObject
 
 ReportContent: TypeAlias = str
@@ -24,7 +24,7 @@ class FindSDK(ABC):
     def SDK_NAME(self) -> str:
         return str
 
-    def __init__(self):
+    def __init__(self, progress_display: ProgressDisplay):
         self._reports: list[str] = ...
 
     @abstractmethod
@@ -123,3 +123,4 @@ class FindSDK(ABC):
     def update(self, name: str, info_dict: dict): ...
 
     def report(self, content:ReportContent) -> None: ...
+

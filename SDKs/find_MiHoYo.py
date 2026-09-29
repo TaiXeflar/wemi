@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 from utils import regedit
-from tasks import ModulesObject
+from tasks import ModulesObject, ProgressDisplay
 from .refs import FindSDK
 from .refs._findMHY import (
     MIHOYO_PROJECTS_TYPEHINT,
@@ -20,8 +20,8 @@ from .refs._findMHY import (
 class FindMiHoYo(FindSDK):
     _name_desc = "MiHoYo/HoYoVerse"
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
         self.info: dict[MIHOYO_PROJECTS_TYPEHINT, dict]
 

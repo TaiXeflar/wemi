@@ -7,10 +7,7 @@ import subprocess
 from pathlib import Path
 
 from .refs import FindSDK
-from utils import message
-from time import sleep as wait
-from tasks import ModulesObject
-from textwrap import dedent
+from tasks import ModulesObject, ProgressDisplay
 
 
 class FindCangjie(FindSDK):
@@ -18,8 +15,8 @@ class FindCangjie(FindSDK):
 
     is_llvm_infra = True
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     def __WINDOWS__(self):
         cjc_list = [Path(cjc) for cjc in self.everything(regex=r"^cjc.exe$")]

@@ -11,7 +11,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from functools import total_ordering
 from operator import eq, ge, gt, le, lt, ne
-from typing import Any, Literal, TypeAlias, overload
+from typing import Any, Literal, TypeAlias, overload, Iterator
 
 
 VersionInput: TypeAlias = (
@@ -238,6 +238,9 @@ class VersionNum:
 
     def __format__(self, format_spec: str) -> str:
         return format(str(self), format_spec)
+
+    def __iter__(self) -> Iterator[int]:
+        return iter(self.parts)
 
 
 _VERSION_OPERATORS = {

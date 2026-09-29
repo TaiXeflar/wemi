@@ -7,8 +7,8 @@ from pathlib import Path
 
 from .refs import FindSDK
 from .refs._findVS20XX import cpu_host_arch
-from utils import regedit, subdirs, message
-from tasks import ModulesObject
+from utils import regedit, subdirs
+from tasks import ModulesObject, ProgressDisplay
 
 arch = cpu_host_arch()
 
@@ -16,8 +16,8 @@ arch = cpu_host_arch()
 class FindUCRT(FindSDK):
     _name_desc = "Universal CRT / Windows SDK"
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display:ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     def __WINDOWS__(self):
         super().__WINDOWS__()

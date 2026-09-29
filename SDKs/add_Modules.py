@@ -7,7 +7,7 @@
 from typing import Literal
 
 from .refs import FindSDK
-from tasks.objects import ModulesObject, ModulesZip
+from tasks import ModulesObject, ModulesZip, ProgressDisplay
 from utils import config
 
 _VERLIST = Literal[
@@ -24,10 +24,10 @@ class AddModules(FindSDK):
 
     _name_desc = 'Environment Modules'
 
-    def __init__(self, version:_VERLIST=None):
+    def __init__(self, version:_VERLIST='latest', /, *, progress_display:ProgressDisplay):
 
         self._v = version if version else 'latest'
-        super().__init__()
+        super().__init__(progress_display=progress_display)
 
     def __WINDOWS__(self):
         self.z = self.add_module_zip()

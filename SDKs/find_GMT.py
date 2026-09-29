@@ -7,15 +7,14 @@ from pathlib import Path
 import re
 
 from .refs import FindSDK
-from tasks import ModulesObject
-from utils import message
+from tasks import ModulesObject, ProgressDisplay
 
 
 class FindGMT(FindSDK):
     _name_desc = "Generic Mapping Tools (GMT)"
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, progress_display: ProgressDisplay):
+        super().__init__(progress_display=progress_display)
 
     def __WINDOWS__(self):
         gmt_dir_list = [
