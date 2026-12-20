@@ -4,7 +4,7 @@
 # This software is released under the MITNC-1.0 License.
 
 
-name: Cangjie 1.0.5 LTS Test
+name: Cangjie 1.0.6 LTS Test
 
 on:
   push:
@@ -60,7 +60,7 @@ concurrency:
 
 jobs:
   compile-smoke-test:
-    name: Cangjie LTS 1.0.5
+    name: Cangjie LTS 1.0.6
     runs-on: windows-2025
     timeout-minutes: 60
 
@@ -70,7 +70,7 @@ jobs:
 
     env:
       PYTHON_VERSION: "3.14.2"
-      CANGJIE_MODULE: "cangjie/1.0.5"
+      CANGJIE_MODULE: "cangjie/1.0.6"
 
     steps:
       - name: Checkout repository
