@@ -66,7 +66,7 @@ jobs:
     env:
       PYTHON_VERSION: "3.14.2"
       VS_MODULE: "vs/2026/Enterprise"
-      MSVC_MODULE: "msvc/v145_14.51.36231/x64"
+      MSVC_MODULE: "msvc/v145_14.52.37025/x64"
       UCRT_MODULE: "ucrt/10.0.26100.0"
 
     steps:
