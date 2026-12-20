@@ -72,6 +72,19 @@ WEMI will take several/lot of rolling destructable/refactoring changes, and not 
 
 Issues and disscutions are open welcomed.
 
+\[Version Infdef v0.0.6\]: WEMI is refactoring its compile behavior.
+
+WEMI now seperates SDK detection and compile runtime with a independent compiler.
+
+### The idea/inventing monent
+This project is based on my collage school lifetime thoughts and
+  [七見斷滅智論抄][Il Dottore]
+  [Prajnaparamitopadesa to Quell Seven Calamities][Il Dottore].
+
+<!-- links -->
+[Il Dottore]:   https://youtu.be/jBfLW28avYU
+
+
 ## CI status (Under maintainence: Refactoring CI Task)
 
 CI Testing are based on `windows-2025` runner.
@@ -92,8 +105,6 @@ Status will be blank as the test case is pending for CI design.
     | task | information/details | status |
     | :-- | :-- | :-- |
     | pre-commit | pre-commit | [![pre-commit-ci-badge][pre-commit-ci-action]][pre-commit-ci-act]   |
-    | Python test | uv, CPython 3.10.13     | [![python-310-badge][python-310-ci]][python-310-test] |
-    | Python test | uv, CPython 3.11.9      | [![python-311-badge][python-311-ci]][python-311-test] |
     | Python test | uv, CPython 3.12.13     | [![python-312-badge][python-312-ci]][python-312-test] |
     | Python test | uv, CPython 3.13.12     | [![python-313-badge][python-313-ci]][python-313-test] |
     | Python test | uv, CPython 3.14.2      | [![python-314-badge][python-314-ci]][python-314-test] |
@@ -104,11 +115,6 @@ Status will be blank as the test case is pending for CI design.
   [pre-commit-ci-act]:    https://github.com/TaiXeflar/wemi/actions/workflows/pre-commit.yaml
 
   <!-- CI: Python version case -->
-  [python-310-ci]:   https://github.com/TaiXeflar/wemi/actions/workflows/python-310-test.yaml/badge.svg?branch=master
-  [python-310-test]: https://github.com/TaiXeflar/wemi/actions/workflows/python-310-test.yaml
-
-  [python-311-ci]: https://github.com/TaiXeflar/wemi/actions/workflows/python-311-test.yaml/badge.svg?branch=master
-  [python-311-test]: https://github.com/TaiXeflar/wemi/actions/workflows/python-311-test.yaml
 
   [python-312-ci]:   https://github.com/TaiXeflar/wemi/actions/workflows/python-312-test.yaml/badge.svg?branch=master
   [python-312-test]: https://github.com/TaiXeflar/wemi/actions/workflows/python-312-test.yaml
@@ -168,11 +174,11 @@ Status will be blank as the test case is pending for CI design.
     [cangjie-ci]:   https://github.com/TaiXeflar/wemi/actions/workflows/cangjie-105-test.yaml/badge.svg?branch=master
     [cj-test]:      https://github.com/TaiXeflar/wemi/actions/workflows/cangjie-105-test.yaml
 
-- Build test, Recursive build examination (No eta)
+- Build test, Recursive build examination (Local build first, No eta)
 
     | task                | toolchain                           | condition | status   |
     | :--                 | :--                                 | :--       | :--     |
-    | [ROCm/TheRock]      | VS2026, MSVC v145, Perl 5.42        | `-DTHEROCK_AMDGPU_FAMILIES = gfx1100;gfx1101;gfx1102;gfx1200;gfx1201` |
+    | [ROCm/TheRock]      | VS2026, MSVC v145, Perl 5.42        | `-DTHEROCK_AMDGPU_FAMILIES = gfx1100;gfx1101;gfx1102;gfx1200;gfx1201` | 10.1.0 |
     | [NVIDIA/cutlass]    | VS2026, MSVC v145, CUDA 13.4        | `-DBUILD_TESTING=OFF`                                                   |
     | [pytorch/pytorch]   | VS2026, MSVC v145, CUDA 13.4        | `-DUSE_CUDA=1`, `-DUSE_CUDNN=1`, `-DUSE_CUDSS=1` |
     | [pytorch/pytorch]   | VS2026, MSVC v145, TheRock          | `-DUSE_ROCM=1` |
@@ -186,6 +192,12 @@ Status will be blank as the test case is pending for CI design.
     | [GMT]               | VS2026, MSVC v145                   |
     | [form-dev/form]     | VS2026, MSVC v145, MSMPI            |
     | etc.
+
+    [ROCm/TheRock]:         https://github.com/ROCm/TheRock
+    [NVIDIA/cutlass]:       https://github.com/nvidia/cutlass
+    [pytorch/pytorch]:      https://github.com/pytorch/pytorch
+    [python/cpython]:       https://github.com/python/cpython
+
 
     <!-- CI: Env build test, Recursive build Test -->
     <!-- ... -->
@@ -371,11 +383,3 @@ Currently main language will be written in English (US). With after updates, the
 [gsudo]:                                https://github.com/gerardog/gsudo
 
 [Environment Modules]:                  https://github.com/envmodules/modules
-
-### The idea/inventing monent
-This project is based on my collage school lifetime thoughts.
-
-The develop environment is have Youtube Music with listening [七見斷滅智論抄][Il Dottore] [Prajnaparamitopadesa to Quell Seven Calamities][Il Dottore].
-
-<!-- links -->
-[Il Dottore]:   https://youtu.be/jBfLW28avYU
