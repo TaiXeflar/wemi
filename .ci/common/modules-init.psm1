@@ -1,8 +1,8 @@
 
-# SPDX-License-Identifier: MIT
-# Copyright (c) 2026-${year} WEMI Contributors
-# This software is released under the MIT License.
-# https://opensource.org/licenses/MIT
+
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2024-2026 TaiXeflar
+# This software is released under the MITNC-1.0 License.
 
 
 function init-modules {

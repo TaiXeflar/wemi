@@ -32,7 +32,7 @@ repos:
           - "|#|"              # 每一行前面加上 #
           - --use-current-year
 
-# [B] 針對 Markdown 檔案 (.md)
+      # [B] 針對 Markdown 檔案 (.md)
       - id: insert-license
         name: Insert SPDX License (Markdown)
         files: \.md$
@@ -41,4 +41,90 @@ repos:
           - .github/LICENSE_HEADER_MD.txt # 指向已經寫好 的新模板
           - --comment-style
           - "||"                          # 告訴 pre-commit 不要加任何註解符號，直接貼上
+          - --use-current-year
+      # [C] PowerShell Scripts and Modules (.ps1 / .psm1)
+      - id: insert-license
+        name: Insert SPDX License (PowerShell)
+        files: \.(ps1|psm1)$
+        args:
+          - --license-filepath
+          - .github/LICENSE_HEADER.txt
+          - --comment-style
+          - "|#|"
+          - --use-current-year
+      # [D] YAML (.yaml / .yml)
+      - id: insert-license
+        name: Insert SPDX License (YAML)
+        files: ^\.github/workflows/.*\.(yaml|yml)$
+        args:
+          - --license-filepath
+          - .github/LICENSE_HEADER.txt
+          - --comment-style
+          - "|#|"
+          - --use-current-year
+
+      # [E] C/C++ Source/Headers, HIP, SYCL
+      - id: insert-license
+        name: Insert SPDX License (C/C++, HIP, SYCL Source/Headers)
+        files: ^\.ci/sources/.*\.(c|cc|cpp|cxx|h|hh|hpp|hxx)$
+        args:
+          - --license-filepath
+          - .github/LICENSE_HEADER.txt
+          - --comment-style
+          - "|//|"
+          - --use-current-year
+
+      # [F] CUDA
+      - id: insert-license
+        name: Insert SPDX License (CUDA C++)
+        files: ^\.ci/sources/.*\.(cu|cuh)$
+        args:
+          - --license-filepath
+          - .github/LICENSE_HEADER.txt
+          - --comment-style
+          - "|//|"
+          - --use-current-year
+
+      # [F] Fortran (.f90)
+      - id: insert-license
+        name: Insert SPDX License (Fortran)
+        files: ^\.ci/sources/.*\.(f|f90)$
+        args:
+          - --license-filepath
+          - .github/LICENSE_HEADER.txt
+          - --comment-style
+          - "|!|"
+          - --use-current-year
+
+      # [I] Cangjie
+      - id: insert-license
+        name: Insert SPDX License (Huawei/Cangjie)
+        files: ^\.ci/sources/.*\.(cj|cjm)$
+        args:
+          - --license-filepath
+          - .github/LICENSE_HEADER.txt
+          - --comment-style
+          - "|//|"
+          - --use-current-year
+
+      # [J] Assembly (.asm)
+      - id: insert-license
+        name: Insert SPDX License (Assembly)
+        files: ^\.ci/sources/.*\.asm$
+        args:
+          - --license-filepath
+          - .github/LICENSE_HEADER.txt
+          - --comment-style
+          - "|;|"
+          - --use-current-year
+
+      # [K] Windows Resource
+      - id: insert-license
+        name: Insert SPDX License (Windows Resource)
+        files: ^\.ci/sources/.*\.rc$
+        args:
+          - --license-filepath
+          - .github/LICENSE_HEADER.txt
+          - --comment-style
+          - "|//|"
           - --use-current-year

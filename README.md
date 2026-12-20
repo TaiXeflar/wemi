@@ -1,15 +1,15 @@
 
+ <!-- SPDX-License-Identifier: LicenseRef-MITNC-1.0
+ Copyright (c) 2024-2026 TaiXeflar
+ This software is released under the MITNC-1.0 License. -->
 
- <!-- SPDX-License-Identifier: MIT
- Copyright (c) 2026-${year} WEMI Contributors
- This software is released under the MIT License.
- https://opensource.org/licenses/MIT -->
 
 # WΣMI (Windows Environment Modulefiles Installer)
 
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
 ![version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTaiXeflar%2FWEMI%2Fmaster%2Fversion.json&query=%24.version&label=version&color=orange)
-![License](https://img.shields.io/badge/License-MIT-blue)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 
 WEMI is a Experimential, Python based Environment Modules generator and installer, targeting on Windows 10/11 systems to solving enviromnent setups.
 
